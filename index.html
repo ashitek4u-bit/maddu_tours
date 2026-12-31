@@ -318,7 +318,6 @@
     .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
     .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
     .card-title { font-size: 1.08rem; font-weight: 750; }
-    .price { font-weight: 800; color: var(--earth); white-space: nowrap; font-size: 0.95rem; }
 
     .desc-one-line {
       color: var(--muted);
@@ -597,7 +596,6 @@
     </form>
   </section>
 
-  <!-- Reviews Feed (shows reviews submitted on this device + optional shared API) -->
   <section id="reviews">
     <div class="section-head">
       <div>
@@ -670,7 +668,6 @@
 
   <script>
     const WHATSAPP_NUMBER = "94762523221";
-    // Optional: paste a Google Apps Script / SheetDB / Supabase GET+POST URL to share reviews across all visitors
     const REVIEWS_API_URL = "";
 
     const PLACES = [
@@ -679,7 +676,6 @@
         title: "Nine Arches Bridge",
         category: "ella",
         area: "Ella",
-        price: "LKR 3,500",
         desc: "Iconic stone railway bridge surrounded by green tea estates.",
         img: "https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=1000&q=80",
         fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
@@ -689,7 +685,6 @@
         title: "Little Adam's Peak",
         category: "ella",
         area: "Ella",
-        price: "LKR 3,000",
         desc: "Easy scenic sunrise hike overlooking Ella Gap and tea hills.",
         img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80",
         fallbackImg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
@@ -699,7 +694,6 @@
         title: "Ravana Falls",
         category: "ella",
         area: "Ella",
-        price: "LKR 3,200",
         desc: "Famous cascading waterfall right along the Ella–Wellawaya road.",
         img: "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=1000&q=80",
         fallbackImg: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80"
@@ -709,7 +703,6 @@
         title: "Ella Rock",
         category: "ella",
         area: "Ella",
-        price: "LKR 4,500",
         desc: "Rewarding mountain hike with panoramic cloud-forest views.",
         img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
         fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
@@ -719,7 +712,6 @@
         title: "Kumbalwela Tea Trails",
         category: "kumbalwela",
         area: "Kumbalwela",
-        price: "LKR 2,800",
         desc: "Peaceful village lanes, misty valleys, and fresh hill-country air.",
         img: "https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&fit=crop&w=1000&q=80",
         fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
@@ -729,7 +721,6 @@
         title: "Dowa Rock Temple",
         category: "kumbalwela",
         area: "Kumbalwela",
-        price: "LKR 4,200",
         desc: "Historic rock cave temple with a towering ancient Buddha carving.",
         img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80",
         fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
@@ -767,7 +758,6 @@
           <div class="card-body">
             <div class="card-top">
               <h3 class="card-title">${item.title}</h3>
-              <span class="price">${item.price}</span>
             </div>
             <p class="desc-one-line" title="${item.desc}">${item.desc}</p>
             <div class="card-footer">
@@ -861,7 +851,7 @@
 
       const chosenTours = Array.from(selectedIds).map((id) => {
         const p = PLACES.find((x) => x.id === id);
-        return `• ${p.title} (${p.price})`;
+        return `• ${p.title}`;
       });
 
       const message = [
@@ -883,7 +873,6 @@
     closeWaModal.addEventListener("click", () => waModal.classList.remove("open"));
     waModal.addEventListener("click", (e) => { if (e.target === waModal) waModal.classList.remove("open"); });
 
-    // Reviews
     const reviewsGrid = document.getElementById("reviews-grid");
     const reviewsStatus = document.getElementById("reviews-status");
 
