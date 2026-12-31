@@ -4,53 +4,71 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maddu Tours | Ella &amp; Kumbalwela Tours &amp; Transport</title>
-  <meta name="description" content="Maddu Tours — Ella &amp; Kumbalwela tourist places, transport, and instant WhatsApp booking." />
+  <meta name="description" content="Explore Ella &amp; Kumbalwela with Maddu Tours. Multi-tour day trips, private vehicles, and instant WhatsApp booking." />
+  <meta property="og:title" content="Maddu Tours | Ella &amp; Kumbalwela Tours &amp; Transport" />
+  <meta property="og:description" content="Pick multiple places, choose your vehicle, and book directly on WhatsApp." />
+
+  <!-- Website Icon (Favicon) - Upload your icon image as logo.png in the same folder -->
+  <link rel="icon" type="image/png" href="logo.png" />
+  <link rel="apple-touch-icon" href="logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+
   <style>
     :root {
-      --bg: #f4f6f1;
+      --bg: #f3f6ef;
+      --bg-warm: #e9eee2;
       --surface: #ffffff;
-      --surface-soft: #e9efe3;
-      --text: #1c281e;
-      --muted: #536355;
-      --green: #2d5a3c;
-      --green-bright: #3f7d52;
-      --earth: #7a5c3e;
-      --border: #d5dfd0;
-      --radius: 14px;
-      --shadow: 0 8px 24px rgba(28, 40, 30, 0.08);
+      --text: #1b281d;
+      --muted: #536456;
+      --forest: #1f4d34;
+      --leaf: #35754e;
+      --moss: #4d8f63;
+      --earth: #8a643b;
+      --gold: #c9a252;
+      --border: #d4dfd0;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(27, 40, 29, 0.08);
+      --shadow-lg: 0 18px 42px rgba(27, 40, 29, 0.14);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: "Outfit", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(77, 143, 99, 0.10), transparent 38%),
+        radial-gradient(circle at 90% 18%, rgba(201, 162, 82, 0.10), transparent 35%),
+        var(--bg);
       color: var(--text);
-      line-height: 1.5;
+      line-height: 1.55;
+      padding-bottom: 84px;
     }
 
     a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
 
     /* Header */
     header {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(244, 246, 241, 0.92);
-      backdrop-filter: blur(10px);
+      z-index: 50;
+      background: rgba(243, 246, 239, 0.88);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 20px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
     }
 
@@ -59,110 +77,143 @@
       align-items: center;
       gap: 10px;
       font-weight: 800;
-      font-size: 1.15rem;
-      color: var(--green);
+      font-size: 1.2rem;
+      color: var(--forest);
+      letter-spacing: -0.01em;
     }
 
-    .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--green-bright), var(--earth));
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-size: 0.95rem;
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      background: #fff;
+      box-shadow: 0 4px 10px rgba(31, 77, 52, 0.15);
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 18px;
-      font-size: 0.95rem;
+      gap: 16px;
+      font-size: 0.94rem;
+      font-weight: 500;
       color: var(--muted);
+      flex-wrap: wrap;
     }
 
-    .nav-links a:hover { color: var(--green); }
+    .nav-links a:hover { color: var(--forest); }
 
+    .tiktok-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #111;
+      color: #fff !important;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .tiktok-link:hover { transform: translateY(-1px); opacity: 0.92; }
+
+    /* Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       padding: 11px 18px;
-      border-radius: 10px;
+      border-radius: 11px;
       border: 0;
       cursor: pointer;
+      font-family: inherit;
       font-weight: 650;
-      font-size: 0.95rem;
-      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+      font-size: 0.94rem;
+      transition: transform 0.12s ease, background 0.15s ease, box-shadow 0.15s ease;
     }
 
     .btn:active { transform: scale(0.98); }
 
     .btn-primary {
-      background: var(--green-bright);
+      background: linear-gradient(135deg, var(--leaf), var(--forest));
       color: #fff;
+      box-shadow: 0 6px 16px rgba(31, 77, 52, 0.22);
     }
-
-    .btn-primary:hover { background: var(--green); }
+    .btn-primary:hover { filter: brightness(1.06); }
 
     .btn-earth {
-      background: var(--earth);
+      background: linear-gradient(135deg, var(--earth), #6e4e2d);
       color: #fff;
     }
 
-    .btn-ghost {
-      background: var(--surface-soft);
-      color: var(--green);
+    .btn-outline {
+      background: var(--surface);
+      color: var(--forest);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--leaf); }
+
+    .btn-selected {
+      background: var(--gold);
+      color: #1c1608;
+      box-shadow: 0 4px 12px rgba(201, 162, 82, 0.35);
     }
 
     /* Hero */
     .hero {
-      max-width: 1120px;
-      margin: 24px auto 0;
+      max-width: 1160px;
+      margin: 22px auto 0;
       padding: 0 20px;
     }
 
     .hero-card {
-      border-radius: 20px;
+      border-radius: 24px;
       overflow: hidden;
       position: relative;
-      min-height: 360px;
+      min-height: 410px;
       display: flex;
       align-items: flex-end;
       background:
-        linear-gradient(180deg, rgba(20, 36, 24, 0.25) 0%, rgba(20, 36, 24, 0.82) 100%),
-        url("https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=1400&q=80") center/cover no-repeat;
+        linear-gradient(180deg, rgba(16, 32, 22, 0.20) 0%, rgba(16, 32, 22, 0.84) 100%),
+        url("https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=1500&q=85") center/cover no-repeat;
       color: #fff;
-      box-shadow: var(--shadow);
+      box-shadow: var(--shadow-lg);
     }
 
     .hero-content {
-      padding: 32px;
-      max-width: 680px;
+      padding: 36px;
+      max-width: 720px;
     }
 
-    .tag {
-      display: inline-block;
-      background: rgba(255, 255, 255, 0.18);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 5px 12px;
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(6px);
+      padding: 6px 14px;
       border-radius: 999px;
-      font-size: 0.82rem;
-      margin-bottom: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
     }
 
     .hero h1 {
-      font-size: clamp(1.8rem, 4vw, 2.7rem);
-      line-height: 1.15;
-      margin-bottom: 10px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 4.4vw, 3.1rem);
+      line-height: 1.12;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
     }
 
     .hero p {
       color: rgba(255, 255, 255, 0.92);
-      margin-bottom: 18px;
-      font-size: 1rem;
+      font-size: 1.03rem;
+      margin-bottom: 22px;
+      max-width: 580px;
     }
 
     .hero-actions {
@@ -173,8 +224,8 @@
 
     /* Sections */
     section {
-      max-width: 1120px;
-      margin: 44px auto;
+      max-width: 1160px;
+      margin: 48px auto;
       padding: 0 20px;
     }
 
@@ -182,19 +233,20 @@
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
 
     .section-head h2 {
-      font-size: 1.55rem;
-      color: var(--green);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.8rem;
+      color: var(--forest);
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.96rem;
     }
 
     /* Filters */
@@ -202,53 +254,106 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
     }
 
     .chip {
-      padding: 8px 14px;
+      padding: 8px 15px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--surface);
       color: var(--muted);
       font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
 
     .chip.active, .chip:hover {
-      background: var(--green);
+      background: var(--forest);
       color: #fff;
-      border-color: var(--green);
+      border-color: var(--forest);
     }
 
-    /* Grid & Cards */
+    /* Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 20px;
     }
 
     .card {
       background: var(--surface);
-      border: 1px solid var(--border);
+      border: 2px solid var(--border);
       border-radius: var(--radius);
       overflow: hidden;
       box-shadow: var(--shadow);
       display: flex;
       flex-direction: column;
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
 
-    .card img {
-      width: 100%;
-      height: 185px;
-      object-fit: cover;
-      display: block;
-      background: var(--surface-soft);
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
     }
+
+    .card.is-selected {
+      border-color: var(--gold);
+      box-shadow: 0 12px 28px rgba(201, 162, 82, 0.24);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 195px;
+      overflow: hidden;
+      background: var(--bg-warm);
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.35s ease;
+    }
+
+    .card:hover .card-img-wrap img { transform: scale(1.04); }
+
+    .area-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(25, 56, 37, 0.85);
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      backdrop-filter: blur(4px);
+    }
+
+    .check-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold);
+      color: #1c1608;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    .card.is-selected .check-badge { display: flex; }
 
     .card-body {
-      padding: 15px 16px 16px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
@@ -272,12 +377,12 @@
       font-weight: 800;
       color: var(--earth);
       white-space: nowrap;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
     }
 
     .desc-one-line {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -285,43 +390,77 @@
 
     .card-footer {
       margin-top: auto;
-      padding-top: 8px;
+      padding-top: 10px;
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
       gap: 10px;
     }
 
-    .area-pill {
-      font-size: 0.78rem;
-      color: var(--green);
-      background: var(--surface-soft);
-      padding: 4px 9px;
-      border-radius: 999px;
-      font-weight: 600;
+    /* Selected Tours Pills inside Booking Form */
+    .selected-box {
+      background: var(--bg);
+      border: 1.5px dashed var(--leaf);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 18px;
     }
 
-    /* Booking Form */
+    .selected-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .selected-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .pill button {
+      border: 0;
+      background: none;
+      color: var(--earth);
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1;
+    }
+
+    /* Booking Box */
     .booking-box {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 24px;
+      border-radius: 20px;
+      padding: 26px;
       box-shadow: var(--shadow);
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 14px;
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 6px; }
     .field.full { grid-column: 1 / -1; }
 
     label {
@@ -332,58 +471,108 @@
 
     input, select, textarea {
       width: 100%;
-      padding: 11px 12px;
+      padding: 11px 13px;
       border-radius: 10px;
-      border: 1px solid var(--border);
+      border: 1.5px solid var(--border);
       background: var(--bg);
       color: var(--text);
-      font-size: 0.95rem;
       font-family: inherit;
+      font-size: 0.95rem;
     }
 
     input:focus, select:focus, textarea:focus {
-      outline: 2px solid rgba(63, 125, 82, 0.35);
-      border-color: var(--green-bright);
+      outline: none;
+      border-color: var(--leaf);
+      box-shadow: 0 0 0 3px rgba(53, 117, 78, 0.16);
     }
 
     .form-actions {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       gap: 12px;
       flex-wrap: wrap;
       align-items: center;
     }
 
-    /* Modal */
+    /* TikTok Banner */
+    .social-banner {
+      background: linear-gradient(135deg, #163724, #28593c);
+      color: #fff;
+      border-radius: 20px;
+      padding: 26px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      box-shadow: var(--shadow);
+    }
+
+    .social-banner h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.45rem;
+      margin-bottom: 4px;
+    }
+
+    .social-banner p { color: rgba(255, 255, 255, 0.86); font-size: 0.94rem; }
+
+    /* Floating Selected Bar */
+    .floating-bar {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(120px);
+      background: var(--forest);
+      color: #fff;
+      padding: 10px 14px 10px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      z-index: 60;
+      transition: transform 0.25s ease;
+      max-width: calc(100% - 28px);
+    }
+
+    .floating-bar.show { transform: translateX(-50%) translateY(0); }
+    .floating-bar span { font-size: 0.9rem; font-weight: 600; white-space: nowrap; }
+
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(16, 26, 18, 0.6);
+      background: rgba(15, 25, 18, 0.62);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 100;
+      backdrop-filter: blur(3px);
     }
 
     .modal-backdrop.open { display: flex; }
 
     .modal {
       width: 100%;
-      max-width: 520px;
+      max-width: 500px;
       background: var(--surface);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
     }
 
-    .modal h3 { color: var(--green); margin-bottom: 8px; }
+    .modal h3 {
+      color: var(--forest);
+      font-size: 1.25rem;
+      margin-bottom: 6px;
+    }
 
     pre {
       background: var(--bg);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
+      border-radius: 12px;
+      padding: 13px;
       white-space: pre-wrap;
       font-size: 0.88rem;
       margin: 12px 0 16px;
@@ -397,11 +586,48 @@
       flex-wrap: wrap;
     }
 
+    /* Quick Star Rating */
+    .stars {
+      display: flex;
+      gap: 8px;
+      margin: 12px 0;
+      justify-content: center;
+    }
+
+    .star-btn {
+      font-size: 2rem;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      color: #d4dfd0;
+      transition: transform 0.12s ease, color 0.12s ease;
+    }
+
+    .star-btn.active, .star-btn:hover {
+      color: #e5a928;
+      transform: scale(1.12);
+    }
+
+    .review-thanks {
+      text-align: center;
+      padding: 14px 0 6px;
+      color: var(--forest);
+      font-weight: 700;
+    }
+
     footer {
       text-align: center;
-      padding: 28px 20px 40px;
+      padding: 26px 20px 30px;
       color: var(--muted);
       font-size: 0.9rem;
+    }
+
+    footer a { color: var(--forest); font-weight: 600; }
+
+    @media (max-width: 600px) {
+      .hero-content { padding: 24px; }
+      .hero-card { min-height: 360px; }
+      .booking-box { padding: 18px; }
     }
   </style>
 </head>
@@ -410,13 +636,19 @@
   <header>
     <nav class="nav">
       <a class="brand" href="#">
-        <span class="brand-badge">MT</span>
+        <img src="logo.png" alt="Maddu Tours Logo" class="brand-logo" onerror="this.style.display='none'" />
         <span>Maddu Tours</span>
       </a>
       <div class="nav-links">
         <a href="#places">Places</a>
-        <a href="#transport">Transport</a>
-        <a href="#book" class="btn btn-primary">Book via WhatsApp</a>
+        <a href="#book">Book Ride</a>
+        <a href="https://www.tiktok.com/@maddu.tours" target="_blank" rel="noopener noreferrer" class="tiktok-link">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.03a6.34 6.34 0 0 0-.96-.08A6.34 6.34 0 0 0 3 15.29 6.34 6.34 0 0 0 9.34 21.6a6.34 6.34 0 0 0 6.34-6.34V8.81a8.28 8.28 0 0 0 4.79 1.52V6.88a4.85 4.85 0 0 1-.88-.19z"/>
+          </svg>
+          @maddu.tours
+        </a>
+        <a href="#book" class="btn btn-primary" style="padding: 8px 14px; font-size: 0.88rem;">Book Now</a>
       </div>
     </nav>
   </header>
@@ -424,11 +656,11 @@
   <div class="hero">
     <div class="hero-card">
       <div class="hero-content">
-        <span class="tag">Ella &amp; Kumbalwela • Tours &amp; Transport</span>
-        <h1>Explore Ella &amp; Kumbalwela with Local Rides</h1>
-        <p>Pick your spot, check transparent rates, and send your pickup details straight to WhatsApp.</p>
+        <span class="hero-pill">🌿 Ella &amp; Kumbalwela • Local Tours &amp; Transport</span>
+        <h1>Discover the Misty Hills of Ella &amp; Kumbalwela</h1>
+        <p>Select multiple places for your day trip, pick the vehicle that fits your group, and send your booking straight to WhatsApp.</p>
         <div class="hero-actions">
-          <a href="#places" class="btn btn-primary">Browse Places</a>
+          <a href="#places" class="btn btn-primary">Select Your Tours</a>
           <a href="#book" class="btn btn-earth">Book Transport</a>
         </div>
       </div>
@@ -438,40 +670,42 @@
   <section id="places">
     <div class="section-head">
       <div>
-        <h2>Places &amp; Day Trips</h2>
-        <p>Tap "Book This Trip" to auto-fill your booking form below.</p>
+        <h2>Places &amp; Experiences</h2>
+        <p>Tap <strong>+ Select Tour</strong> on as many places as you want to combine in one trip.</p>
       </div>
+      <button type="button" class="btn btn-outline" id="clear-top-btn" style="display:none; padding: 8px 14px; font-size: 0.85rem;">
+        Clear Selection
+      </button>
     </div>
 
     <div class="filters" id="filters">
-      <button class="chip active" data-filter="all">All</button>
+      <button class="chip active" data-filter="all">All Places</button>
       <button class="chip" data-filter="ella">Ella</button>
       <button class="chip" data-filter="kumbalwela">Kumbalwela</button>
-      <button class="chip" data-filter="transport">Transport</button>
     </div>
 
     <div class="grid" id="places-grid"></div>
-  </section>
-
-  <section id="transport">
-    <div class="section-head">
-      <div>
-        <h2>Transport Services</h2>
-        <p>Reliable pickups across Ella, Kumbalwela, Bandarawela, and Badulla.</p>
-      </div>
-    </div>
-    <div class="grid" id="transport-grid"></div>
   </section>
 
   <section id="book">
     <div class="section-head">
       <div>
         <h2>Quick WhatsApp Booking</h2>
-        <p>Fill in your details and preview the WhatsApp message before sending.</p>
+        <p>Choose your vehicle, fill in pickup details, and send directly to our WhatsApp.</p>
       </div>
     </div>
 
     <form class="booking-box" id="booking-form">
+      <div class="selected-box">
+        <div class="selected-box-head">
+          <span>Selected Tours (<span id="selected-count">0</span>)</span>
+          <a href="#places" style="color: var(--leaf); font-weight: 600;">+ Add more places</a>
+        </div>
+        <div class="selected-pills" id="selected-pills">
+          <span style="color: var(--muted); font-size: 0.88rem;">No tours selected yet — pick places above or just book transport below.</span>
+        </div>
+      </div>
+
       <div class="form-grid">
         <div class="field">
           <label for="customer-name">Your Name</label>
@@ -484,6 +718,19 @@
         </div>
 
         <div class="field">
+          <label for="vehicle-type">Vehicle Type</label>
+          <select id="vehicle-type" name="vehicle" required>
+            <option value="Sedan car (4 seated)">Sedan car — 4 seated</option>
+            <option value="Mini bus (6 seated)">Mini bus — 6 seated</option>
+            <option value="Flex (3 seated)">Flex — 3 seated</option>
+            <option value="Mini van (3 seated)">Mini van — 3 seated</option>
+            <option value="Mini van (5 seated)">Mini van — 5 seated</option>
+            <option value="Van (6 seated)">Van — 6 seated</option>
+            <option value="Van (10 seated)">Van — 10 seated</option>
+          </select>
+        </div>
+
+        <div class="field">
           <label for="pickup-location">Pickup Location</label>
           <input id="pickup-location" name="pickup" type="text" required placeholder="e.g. Kumbalwela / Ella Station" />
         </div>
@@ -493,52 +740,103 @@
           <input id="pickup-time" name="time" type="datetime-local" required />
         </div>
 
-        <div class="field full">
-          <label for="package-select">Place / Transport Option</label>
-          <select id="package-select" name="package"></select>
-        </div>
-
-        <div class="field full">
+        <div class="field">
           <label for="notes">Notes (Optional)</label>
-          <textarea id="notes" name="notes" rows="2" placeholder="Luggage, stops, or special requests..."></textarea>
+          <input id="notes" name="notes" type="text" placeholder="Luggage, sunrise stop, etc." />
         </div>
       </div>
 
       <div class="form-actions">
         <button type="submit" class="btn btn-primary">Preview &amp; Send WhatsApp</button>
-        <span style="color: var(--muted); font-size: 0.88rem;">Direct to: 0750747163</span>
+        <span style="color: var(--muted); font-size: 0.88rem;">Direct WhatsApp: +94 76 252 3221</span>
       </div>
     </form>
   </section>
 
-  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <section>
+    <div class="social-banner">
+      <div>
+        <h3>See Real Trips on TikTok</h3>
+        <p>Follow <strong>@maddu.tours</strong> for Ella &amp; Kumbalwela views, misty drives, and travel highlights.</p>
+      </div>
+      <a href="https://www.tiktok.com/@maddu.tours" target="_blank" rel="noopener noreferrer" class="tiktok-link" style="padding: 12px 18px; font-size: 0.94rem;">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.34 0 .66.06.96.16V9.03a6.34 6.34 0 0 0-.96-.08A6.34 6.34 0 0 0 3 15.29 6.34 6.34 0 0 0 9.34 21.6a6.34 6.34 0 0 0 6.34-6.34V8.81a8.28 8.28 0 0 0 4.79 1.52V6.88a4.85 4.85 0 0 1-.88-.19z"/>
+        </svg>
+        Follow @maddu.tours
+      </a>
+    </div>
+  </section>
+
+  <!-- Floating Bar when tours selected -->
+  <div class="floating-bar" id="floating-bar">
+    <span id="floating-text">0 tours selected</span>
+    <a href="#book" class="btn btn-selected" style="padding: 7px 14px; font-size: 0.85rem; border-radius: 999px;">Continue to Book →</a>
+  </div>
+
+  <!-- WhatsApp Message Preview Modal -->
+  <div class="modal-backdrop" id="wa-modal" role="dialog" aria-modal="true" aria-labelledby="wa-modal-title">
     <div class="modal">
-      <h3 id="modal-title">WhatsApp Booking Preview</h3>
-      <p style="color: var(--muted); font-size: 0.9rem;">Check your details, then open WhatsApp to send.</p>
+      <h3 id="wa-modal-title">WhatsApp Booking Preview</h3>
+      <p style="color: var(--muted); font-size: 0.9rem;">Check your details, then tap Open WhatsApp to send.</p>
       <pre id="message-preview"></pre>
       <div class="modal-actions">
-        <button type="button" class="btn btn-ghost" id="close-modal">Edit</button>
+        <button type="button" class="btn btn-outline" id="close-wa-modal">Edit</button>
         <a class="btn btn-primary" id="wa-send-link" target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
       </div>
     </div>
   </div>
 
+  <!-- Short & Sweet Quick Review Modal -->
+  <div class="modal-backdrop" id="review-modal" role="dialog" aria-modal="true" aria-labelledby="review-modal-title">
+    <div class="modal">
+      <div id="review-form-view">
+        <h3 id="review-modal-title" style="text-align:center;">Quick 2-Second Review ✨</h3>
+        <p style="color: var(--muted); font-size: 0.9rem; text-align:center;">How was booking with Maddu Tours?</p>
+
+        <div class="stars" id="stars">
+          <button type="button" class="star-btn active" data-star="1">★</button>
+          <button type="button" class="star-btn active" data-star="2">★</button>
+          <button type="button" class="star-btn active" data-star="3">★</button>
+          <button type="button" class="star-btn active" data-star="4">★</button>
+          <button type="button" class="star-btn active" data-star="5">★</button>
+        </div>
+
+        <input id="review-comment" type="text" placeholder="Short comment (optional)..." style="margin-bottom: 14px;" />
+
+        <div class="modal-actions" style="justify-content: center;">
+          <button type="button" class="btn btn-outline" id="skip-review">Skip</button>
+          <button type="button" class="btn btn-primary" id="submit-review">Submit Review</button>
+        </div>
+      </div>
+
+      <div id="review-done-view" style="display:none;">
+        <div class="review-thanks">Thank you! Safe travels with Maddu Tours 🌿</div>
+        <div style="text-align:center; margin-top: 12px;">
+          <button type="button" class="btn btn-outline" id="close-review-done">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <footer>
-    Maddu Tours • Ella &amp; Kumbalwela • WhatsApp: 0750747163
+    Maddu Tours • Ella &amp; Kumbalwela •
+    <a href="https://wa.me/94762523221" target="_blank" rel="noopener noreferrer">+94 76 252 3221</a> •
+    <a href="https://www.tiktok.com/@maddu.tours" target="_blank" rel="noopener noreferrer">TikTok @maddu.tours</a>
   </footer>
 
   <script>
-    const WHATSAPP_NUMBER = "94750747163";
+    const WHATSAPP_NUMBER = "94762523221";
 
-    const ITEMS = [
+    const PLACES = [
       {
         id: "nine-arches",
         title: "Nine Arches Bridge",
         category: "ella",
         area: "Ella",
         price: "LKR 3,500",
-        desc: "Iconic colonial railway bridge surrounded by lush tea estates.",
-        img: "https://images.unsplash.com/photo-1590073242678-70ee3fc28e8e?auto=format&fit=crop&w=900&q=80"
+        desc: "Iconic stone railway bridge surrounded by green tea estates.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3e/Nine_Arches_Bridge_Ella_Sri_Lanka.jpg/1024px-Nine_Arches_Bridge_Ella_Sri_Lanka.jpg"
       },
       {
         id: "little-adams-peak",
@@ -546,8 +844,8 @@
         category: "ella",
         area: "Ella",
         price: "LKR 3,000",
-        desc: "Easy scenic sunrise hike with wide valley viewpoints.",
-        img: "https://images.unsplash.com/photo-1546708973-b33954fdb7b3?auto=format&fit=crop&w=900&q=80"
+        desc: "Easy scenic sunrise hike overlooking Ella Gap and tea hills.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Little_Adam%27s_Peak_Ella.jpg/1024px-Little_Adam%27s_Peak_Ella.jpg"
       },
       {
         id: "ravana-falls",
@@ -555,151 +853,219 @@
         category: "ella",
         area: "Ella",
         price: "LKR 3,200",
-        desc: "Popular roadside waterfall stop between Ella and Wellawaya.",
-        img: "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=900&q=80"
+        desc: "Famous cascading waterfall right along the Ella–Wellawaya road.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Ravana_Falls_Sri_Lanka.jpg/1024px-Ravana_Falls_Sri_Lanka.jpg"
       },
       {
-        id: "kumbalwela-view",
-        title: "Kumbalwela Ridge & Tea Trails",
+        id: "ella-rock",
+        title: "Ella Rock",
+        category: "ella",
+        area: "Ella",
+        price: "LKR 4,500",
+        desc: "Rewarding mountain hike with panoramic cloud-forest views.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/View_from_Ella_Rock.jpg/1024px-View_from_Ella_Rock.jpg"
+      },
+      {
+        id: "kumbalwela-ridge",
+        title: "Kumbalwela Tea Trails",
         category: "kumbalwela",
         area: "Kumbalwela",
         price: "LKR 2,800",
-        desc: "Quiet highland lanes, mist views, and local village stops.",
-        img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+        desc: "Peaceful village lanes, misty valleys, and fresh hill-country air.",
+        img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
       },
       {
         id: "dowa-temple",
-        title: "Dowa Rock Temple Loop",
+        title: "Dowa Rock Temple",
         category: "kumbalwela",
         area: "Kumbalwela",
-        price: "LKR 4,500",
-        desc: "Ancient rock temple and unfinished Buddha statue excursion.",
-        img: "https://images.unsplash.com/photo-1588416936097-41850ab3d86d?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "tuktuk-ride",
-        title: "Tuk-Tuk Local Transfer",
-        category: "transport",
-        area: "Ella / Kumbalwela",
-        price: "From LKR 1,500",
-        desc: "Fast, flexible short hops for stations, cafes, and viewpoints.",
-        img: "https://images.unsplash.com/photo-1570125909238-784c627c8405?auto=format&fit=crop&w=900&q=80"
-      },
-      {
-        id: "car-van-hire",
-        title: "Car / Van Day Transport",
-        category: "transport",
-        area: "Ella • Bandarawela • Badulla",
-        price: "From LKR 9,500",
-        desc: "Comfortable private transport with driver for families and groups.",
-        img: "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80"
+        price: "LKR 4,200",
+        desc: "Historic rock cave temple with a towering ancient Buddha carving.",
+        img: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Dowa_Rock_Temple_Badulla.jpg/1024px-Dowa_Rock_Temple_Badulla.jpg"
       }
     ];
 
+    const selectedIds = new Set();
+    let currentFilter = "all";
+    let selectedRating = 5;
+
     const placesGrid = document.getElementById("places-grid");
-    const transportGrid = document.getElementById("transport-grid");
-    const packageSelect = document.getElementById("package-select");
     const filtersEl = document.getElementById("filters");
+    const selectedCountEl = document.getElementById("selected-count");
+    const selectedPillsEl = document.getElementById("selected-pills");
+    const floatingBar = document.getElementById("floating-bar");
+    const floatingText = document.getElementById("floating-text");
+    const clearTopBtn = document.getElementById("clear-top-btn");
 
-    function createCard(item) {
-      const card = document.createElement("article");
-      card.className = "card";
-      card.innerHTML = `
-        <img src="${item.img}" alt="${item.title}" loading="lazy" />
-        <div class="card-body">
-          <div class="card-top">
-            <h3 class="card-title">${item.title}</h3>
-            <span class="price">${item.price}</span>
-          </div>
-          <p class="desc-one-line" title="${item.desc}">${item.desc}</p>
-          <div class="card-footer">
-            <span class="area-pill">${item.area}</span>
-            <button type="button" class="btn btn-primary" style="padding: 8px 12px; font-size: 0.86rem;" data-book="${item.id}">
-              Book This Trip
-            </button>
-          </div>
-        </div>
-      `;
-      return card;
-    }
-
-    function renderPlaces(filter = "all") {
+    function renderPlaces() {
       placesGrid.innerHTML = "";
-      const list = filter === "all"
-        ? ITEMS.filter((i) => i.category !== "transport")
-        : ITEMS.filter((i) => i.category === filter);
+      const list = currentFilter === "all"
+        ? PLACES
+        : PLACES.filter((p) => p.category === currentFilter);
 
-      list.forEach((item) => placesGrid.appendChild(createCard(item)));
-    }
-
-    function renderTransport() {
-      transportGrid.innerHTML = "";
-      ITEMS.filter((i) => i.category === "transport").forEach((item) => {
-        transportGrid.appendChild(createCard(item));
+      list.forEach((item) => {
+        const isSel = selectedIds.has(item.id);
+        const card = document.createElement("article");
+        card.className = `card${isSel ? " is-selected" : ""}`;
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${item.img}" alt="${item.title}" loading="lazy" />
+            <span class="area-badge">${item.area}</span>
+            <span class="check-badge">✓</span>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3 class="card-title">${item.title}</h3>
+              <span class="price">${item.price}</span>
+            </div>
+            <p class="desc-one-line" title="${item.desc}">${item.desc}</p>
+            <div class="card-footer">
+              <button type="button" class="btn ${isSel ? "btn-selected" : "btn-primary"}" style="width:100%; padding: 9px 12px; font-size: 0.88rem;" data-toggle="${item.id}">
+                ${isSel ? "✓ Selected (Tap to remove)" : "+ Select Tour"}
+              </button>
+            </div>
+          </div>
+        `;
+        placesGrid.appendChild(card);
       });
     }
 
-    function populateSelect() {
-      packageSelect.innerHTML = ITEMS.map(
-        (item) => `<option value="${item.id}">${item.title} (${item.price})</option>`
-      ).join("");
+    function updateSelectedUI() {
+      const count = selectedIds.size;
+      selectedCountEl.textContent = count;
+      clearTopBtn.style.display = count > 0 ? "inline-flex" : "none";
+
+      if (count > 0) {
+        floatingBar.classList.add("show");
+        floatingText.textContent = `${count} tour${count > 1 ? "s" : ""} selected`;
+        selectedPillsEl.innerHTML = Array.from(selectedIds).map((id) => {
+          const item = PLACES.find((p) => p.id === id);
+          return `<span class="pill">${item.title} <button type="button" data-remove="${id}" aria-label="Remove">×</button></span>`;
+        }).join("");
+      } else {
+        floatingBar.classList.remove("show");
+        selectedPillsEl.innerHTML = `<span style="color: var(--muted); font-size: 0.88rem;">No tours selected yet — pick places above or just book transport below.</span>`;
+      }
+      renderPlaces();
     }
 
     filtersEl.addEventListener("click", (e) => {
-      const btn = e.target.closest(".chip");
-      if (!btn) return;
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
       filtersEl.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-      btn.classList.add("active");
-      renderPlaces(btn.dataset.filter);
+      chip.classList.add("active");
+      currentFilter = chip.dataset.filter;
+      renderPlaces();
     });
 
     document.addEventListener("click", (e) => {
-      const btn = e.target.closest("[data-book]");
-      if (!btn) return;
-      packageSelect.value = btn.dataset.book;
-      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
-      document.getElementById("customer-name").focus();
+      const toggleBtn = e.target.closest("[data-toggle]");
+      if (toggleBtn) {
+        const id = toggleBtn.dataset.toggle;
+        if (selectedIds.has(id)) selectedIds.delete(id);
+        else selectedIds.add(id);
+        updateSelectedUI();
+        return;
+      }
+
+      const removeBtn = e.target.closest("[data-remove]");
+      if (removeBtn) {
+        selectedIds.delete(removeBtn.dataset.remove);
+        updateSelectedUI();
+      }
     });
 
+    clearTopBtn.addEventListener("click", () => {
+      selectedIds.clear();
+      updateSelectedUI();
+    });
+
+    // Booking Preview & WhatsApp
     const form = document.getElementById("booking-form");
-    const backdrop = document.getElementById("modal-backdrop");
+    const waModal = document.getElementById("wa-modal");
     const previewEl = document.getElementById("message-preview");
-    const waLinkEl = document.getElementById("wa-send-link");
-    const closeModalBtn = document.getElementById("close-modal");
+    const waSendLink = document.getElementById("wa-send-link");
+    const closeWaModal = document.getElementById("close-wa-modal");
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const name = document.getElementById("customer-name").value.trim();
       const guests = document.getElementById("guests").value;
+      const vehicle = document.getElementById("vehicle-type").value;
       const pickup = document.getElementById("pickup-location").value.trim();
       const timeRaw = document.getElementById("pickup-time").value;
-      const timeFormatted = timeRaw ? timeRaw.replace("T", " ") : "Not set";
-      const selectedItem = ITEMS.find((i) => i.id === packageSelect.value) || ITEMS[0];
+      const timeFormatted = timeRaw ? timeRaw.replace("T", " ") : "Not specified";
       const notes = document.getElementById("notes").value.trim();
 
-      const message = [
-        "Maddu Tours Booking Request",
+      const chosenTours = Array.from(selectedIds).map((id) => {
+        const p = PLACES.find((x) => x.id === id);
+        return `• ${p.title} (${p.price})`;
+      });
+
+      const lines = [
+        "Maddu Tours Booking Request 🌿",
         `Name: ${name}`,
         `Guests: ${guests}`,
-        `Option: ${selectedItem.title} (${selectedItem.price})`,
+        `Vehicle: ${vehicle}`,
         `Pickup: ${pickup}`,
         `Time: ${timeFormatted}`,
+        chosenTours.length ? `Selected Tours:\n${chosenTours.join("\n")}` : "Selected Tours: Transport only / Custom",
         notes ? `Notes: ${notes}` : null
-      ].filter(Boolean).join("\n");
+      ].filter(Boolean);
 
+      const message = lines.join("\n");
       previewEl.textContent = message;
-      waLinkEl.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      backdrop.classList.add("open");
+      waSendLink.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      waModal.classList.add("open");
     });
 
-    closeModalBtn.addEventListener("click", () => backdrop.classList.remove("open"));
-    backdrop.addEventListener("click", (e) => {
-      if (e.target === backdrop) backdrop.classList.remove("open");
+    closeWaModal.addEventListener("click", () => waModal.classList.remove("open"));
+    waModal.addEventListener("click", (e) => {
+      if (e.target === waModal) waModal.classList.remove("open");
     });
 
-    renderPlaces("all");
-    renderTransport();
-    populateSelect();
+    // Quick Review Modal triggered right when clicking "Open WhatsApp"
+    const reviewModal = document.getElementById("review-modal");
+    const reviewFormView = document.getElementById("review-form-view");
+    const reviewDoneView = document.getElementById("review-done-view");
+    const starsEl = document.getElementById("stars");
+    const submitReviewBtn = document.getElementById("submit-review");
+    const skipReviewBtn = document.getElementById("skip-review");
+    const closeReviewDone = document.getElementById("close-review-done");
+
+    waSendLink.addEventListener("click", () => {
+      waModal.classList.remove("open");
+      reviewFormView.style.display = "block";
+      reviewDoneView.style.display = "none";
+      setTimeout(() => reviewModal.classList.add("open"), 350);
+    });
+
+    starsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest(".star-btn");
+      if (!btn) return;
+      selectedRating = Number(btn.dataset.star);
+      starsEl.querySelectorAll(".star-btn").forEach((s) => {
+        s.classList.toggle("active", Number(s.dataset.star) <= selectedRating);
+      });
+    });
+
+    submitReviewBtn.addEventListener("click", () => {
+      const comment = document.getElementById("review-comment").value.trim();
+      const saved = JSON.parse(localStorage.getItem("maddu_reviews") || "[]");
+      saved.push({ rating: selectedRating, comment, date: new Date().toISOString() });
+      localStorage.setItem("maddu_reviews", JSON.stringify(saved));
+      document.getElementById("review-comment").value = "";
+      reviewFormView.style.display = "none";
+      reviewDoneView.style.display = "block";
+    });
+
+    skipReviewBtn.addEventListener("click", () => reviewModal.classList.remove("open"));
+    closeReviewDone.addEventListener("click", () => reviewModal.classList.remove("open"));
+    reviewModal.addEventListener("click", (e) => {
+      if (e.target === reviewModal) reviewModal.classList.remove("open");
+    });
+
+    updateSelectedUI();
   </script>
 </body>
 </html>
