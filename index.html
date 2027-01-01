@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Maddu Tours | Ella &amp; Kumbalwela Tours &amp; Transport</title>
-  <meta name="description" content="Explore Ella &amp; Kumbalwela with Maddu Tours. Multi-tour day trips, private vehicles, and instant WhatsApp booking." />
+  <meta name="description" content="Explore Ella &amp; Kumbalwela with Maddu Tours. Multi-tour day trips, long-way transfers, private vehicles, and instant WhatsApp booking." />
   <meta property="og:title" content="Maddu Tours | Ella &amp; Kumbalwela Tours &amp; Transport" />
   <meta property="og:description" content="Pick multiple places, choose your vehicle, and book directly on WhatsApp." />
 
@@ -196,6 +196,80 @@
       max-width: 1160px;
       margin: 48px auto;
       padding: 0 20px;
+    }
+
+    .tour-mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .tour-mode-btn {
+      text-align: left;
+      padding: 16px 20px;
+      border-radius: 16px;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      font-family: inherit;
+      box-shadow: var(--shadow);
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .tour-mode-btn:hover { transform: translateY(-2px); }
+
+    .tour-mode-btn.active {
+      background: linear-gradient(135deg, var(--leaf), var(--forest));
+      color: #fff;
+      border-color: var(--forest);
+    }
+
+    .tour-mode-title {
+      display: block;
+      font-size: 1.05rem;
+      font-weight: 750;
+      margin-bottom: 3px;
+    }
+
+    .tour-mode-sub {
+      display: block;
+      font-size: 0.86rem;
+      opacity: 0.85;
+    }
+
+    .long-way-panel {
+      display: none;
+      background: var(--surface);
+      border: 2px solid var(--earth);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .long-way-panel.open { display: block; }
+
+    .long-way-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .long-way-head h3 {
+      color: var(--earth);
+      font-size: 1.12rem;
+      font-weight: 750;
+    }
+
+    .long-way-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
     }
 
     .section-head {
@@ -519,21 +593,51 @@
   </div>
 
   <section id="places">
-    <div class="section-head">
-      <div>
-        <h2>Places &amp; Experiences</h2>
-        <p>Tap <strong>+ Select Tour</strong> on as many places as you want to combine in one trip.</p>
+    <div class="tour-mode-switcher" role="tablist" aria-label="Tour Type">
+      <button type="button" class="tour-mode-btn active" id="btn-round-way" data-mode="round">
+        <span class="tour-mode-title">Ella round way tours</span>
+        <span class="tour-mode-sub">Browse &amp; combine Ella &amp; Kumbalwela locations below</span>
+      </button>
+      <button type="button" class="tour-mode-btn" id="btn-long-way" data-mode="long">
+        <span class="tour-mode-title">Long way tours</span>
+        <span class="tour-mode-sub">Point-to-point trip with custom Pickup &amp; Drop locations</span>
+      </button>
+    </div>
+
+    <div class="long-way-panel" id="long-way-panel">
+      <div class="long-way-head">
+        <h3>Long Way Tour Route</h3>
+        <span style="color: var(--muted); font-size: 0.85rem;">Included in your WhatsApp booking message</span>
       </div>
-      <button type="button" class="btn btn-outline" id="clear-top-btn" style="display:none; padding: 8px 14px; font-size: 0.85rem;">Clear Selection</button>
+      <div class="long-way-grid">
+        <div class="field">
+          <label for="long-pickup">Pickup Location</label>
+          <input id="long-pickup" type="text" placeholder="Type pickup location (e.g. Ella, Kumbalwela, Badulla)" />
+        </div>
+        <div class="field">
+          <label for="long-drop">Drop Location</label>
+          <input id="long-drop" type="text" placeholder="Type drop location (e.g. Colombo, Galle, Nuwara Eliya)" />
+        </div>
+      </div>
     </div>
 
-    <div class="filters" id="filters">
-      <button class="chip active" data-filter="all">All Places</button>
-      <button class="chip" data-filter="ella">Ella</button>
-      <button class="chip" data-filter="kumbalwela">Kumbalwela</button>
-    </div>
+    <div id="round-way-content">
+      <div class="section-head">
+        <div>
+          <h2>Places &amp; Experiences</h2>
+          <p>Tap <strong>+ Select Tour</strong> on as many places as you want to combine in one trip.</p>
+        </div>
+        <button type="button" class="btn btn-outline" id="clear-top-btn" style="display:none; padding: 8px 14px; font-size: 0.85rem;">Clear Selection</button>
+      </div>
 
-    <div class="grid" id="places-grid"></div>
+      <div class="filters" id="filters">
+        <button class="chip active" data-filter="all">All Places</button>
+        <button class="chip" data-filter="ella">Ella</button>
+        <button class="chip" data-filter="kumbalwela">Kumbalwela</button>
+      </div>
+
+      <div class="grid" id="places-grid"></div>
+    </div>
   </section>
 
   <section id="book">
@@ -547,8 +651,8 @@
     <form class="booking-box" id="booking-form">
       <div class="selected-box">
         <div class="selected-box-head">
-          <span>Selected Tours (<span id="selected-count">0</span>)</span>
-          <a href="#places" style="color: var(--leaf); font-weight: 600;">+ Add more places</a>
+          <span>Tour Type: <span id="booking-mode-label">Ella round way tours</span> • Selected Tours (<span id="selected-count">0</span>)</span>
+          <a href="#places" style="color: var(--leaf); font-weight: 600;">+ Change tour / places</a>
         </div>
         <div class="selected-pills" id="selected-pills"></div>
       </div>
@@ -730,6 +834,7 @@
 
     const selectedIds = new Set();
     let currentFilter = "all";
+    let currentTourMode = "round";
     let selectedRating = 5;
     let lastBookingName = "";
 
@@ -740,6 +845,49 @@
     const floatingBar = document.getElementById("floating-bar");
     const floatingText = document.getElementById("floating-text");
     const clearTopBtn = document.getElementById("clear-top-btn");
+
+    const btnRoundWay = document.getElementById("btn-round-way");
+    const btnLongWay = document.getElementById("btn-long-way");
+    const longWayPanel = document.getElementById("long-way-panel");
+    const roundWayContent = document.getElementById("round-way-content");
+    const bookingModeLabel = document.getElementById("booking-mode-label");
+    const longPickupInput = document.getElementById("long-pickup");
+    const longDropInput = document.getElementById("long-drop");
+    const bookingPickupInput = document.getElementById("pickup-location");
+
+    function setTourMode(mode, shouldScroll = false) {
+      currentTourMode = mode;
+      const isLong = mode === "long";
+
+      btnRoundWay.classList.toggle("active", !isLong);
+      btnLongWay.classList.toggle("active", isLong);
+      longWayPanel.classList.toggle("open", isLong);
+      roundWayContent.style.display = isLong ? "none" : "block";
+      bookingModeLabel.textContent = isLong ? "Long way tours" : "Ella round way tours";
+
+      if (isLong) {
+        if (!longPickupInput.value.trim() && bookingPickupInput.value.trim()) {
+          longPickupInput.value = bookingPickupInput.value.trim();
+        }
+        longPickupInput.focus();
+      }
+
+      updateSelectedUI();
+
+      if (shouldScroll) {
+        const target = isLong ? longWayPanel : roundWayContent;
+        target.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+
+    btnRoundWay.addEventListener("click", () => setTourMode("round", true));
+    btnLongWay.addEventListener("click", () => setTourMode("long", true));
+
+    longPickupInput.addEventListener("input", () => {
+      if (currentTourMode === "long") {
+        bookingPickupInput.value = longPickupInput.value;
+      }
+    });
 
     function renderPlaces() {
       placesGrid.innerHTML = "";
@@ -789,19 +937,38 @@
       selectedCountEl.textContent = count;
       clearTopBtn.style.display = count > 0 ? "inline-flex" : "none";
 
+      const pills = [];
+      if (currentTourMode === "long") {
+        const p = longPickupInput.value.trim() || "Not set";
+        const d = longDropInput.value.trim() || "Not set";
+        pills.push(`<span class="pill">Route: ${escapeHtml(p)} → ${escapeHtml(d)}</span>`);
+      }
+
       if (count > 0) {
-        floatingBar.classList.add("show");
-        floatingText.textContent = `${count} tour${count > 1 ? "s" : ""} selected`;
-        selectedPillsEl.innerHTML = Array.from(selectedIds).map((id) => {
+        Array.from(selectedIds).forEach((id) => {
           const item = PLACES.find((p) => p.id === id);
-          return `<span class="pill">${item.title} <button type="button" data-remove="${id}">×</button></span>`;
-        }).join("");
+          pills.push(`<span class="pill">${item.title} <button type="button" data-remove="${id}">×</button></span>`);
+        });
+      } else if (currentTourMode === "round") {
+        pills.push(`<span style="color: var(--muted); font-size: 0.88rem;">No tours selected yet — pick places above or just book transport below.</span>`);
+      }
+
+      selectedPillsEl.innerHTML = pills.join("");
+
+      if (count > 0 || currentTourMode === "long") {
+        floatingBar.classList.add("show");
+        floatingText.textContent = currentTourMode === "long"
+          ? `Long way tour${count ? ` • ${count} stop${count > 1 ? "s" : ""}` : ""}`
+          : `${count} tour${count > 1 ? "s" : ""} selected`;
       } else {
         floatingBar.classList.remove("show");
-        selectedPillsEl.innerHTML = `<span style="color: var(--muted); font-size: 0.88rem;">No tours selected yet — pick places above or just book transport below.</span>`;
       }
+
       renderPlaces();
     }
+
+    longPickupInput.addEventListener("input", updateSelectedUI);
+    longDropInput.addEventListener("input", updateSelectedUI);
 
     filtersEl.addEventListener("click", (e) => {
       const chip = e.target.closest(".chip");
@@ -845,10 +1012,13 @@
       lastBookingName = name;
       const guests = document.getElementById("guests").value;
       const vehicle = document.getElementById("vehicle-type").value;
-      const pickup = document.getElementById("pickup-location").value.trim();
+      const pickup = bookingPickupInput.value.trim();
       const timeRaw = document.getElementById("pickup-time").value;
       const timeFormatted = timeRaw ? timeRaw.replace("T", " ") : "Not specified";
       const notes = document.getElementById("notes").value.trim();
+
+      const longPickup = longPickupInput.value.trim();
+      const longDrop = longDropInput.value.trim();
 
       const chosenTours = Array.from(selectedIds).map((id) => {
         const p = PLACES.find((x) => x.id === id);
@@ -857,12 +1027,15 @@
 
       const message = [
         "Maddu Tours Booking Request",
+        `Tour Type: ${currentTourMode === "long" ? "Long way tours" : "Ella round way tours"}`,
+        currentTourMode === "long" ? `Route Pickup: ${longPickup || "Not specified"}` : null,
+        currentTourMode === "long" ? `Route Drop: ${longDrop || "Not specified"}` : null,
         `Name: ${name}`,
         `Guests: ${guests}`,
         `Vehicle: ${vehicle}`,
         `Pickup: ${pickup}`,
         `Time: ${timeFormatted}`,
-        chosenTours.length ? `Selected Tours:\n${chosenTours.join("\n")}` : "Selected Tours: Transport only / Custom",
+        chosenTours.length ? `Selected Tours:\n${chosenTours.join("\n")}` : (currentTourMode === "round" ? "Selected Tours: Transport only / Custom" : null),
         notes ? `Notes: ${notes}` : null
       ].filter(Boolean).join("\n");
 
