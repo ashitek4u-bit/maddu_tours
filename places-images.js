@@ -1,27 +1,27 @@
 export const PLACE_IMAGES = {
   "nine-arches": {
-    img: "./images/nine-arches.webp",
-    fallbackImg: "./images/ella-default.webp"
+    img: "./nine-arches.webp",
+    fallbackImg: "./little-adams-peak.webp"
   },
   "little-adams-peak": {
-    img: "./images/little-adams-peak.webp",
-    fallbackImg: "./images/ella-default.webp"
+    img: "./little-adams-peak.webp",
+    fallbackImg: "./nine-arches.webp"
   },
   "ravana-falls": {
-    img: "./images/ravana-falls.webp",
-    fallbackImg: "./images/ella-default.webp"
+    img: "./ravana-falls.webp",
+    fallbackImg: "./nine-arches.webp"
   },
   "ella-rock": {
-    img: "./images/ella-rock.webp",
-    fallbackImg: "./images/ella-default.webp"
+    img: "./ella-rock.webp",
+    fallbackImg: "./little-adams-peak.webp"
   },
   "kumbalwela-ridge": {
-    img: "./images/kumbalwela-ridge.webp",
-    fallbackImg: "./images/kumbalwela-default.webp"
+    img: "./kumbalwela-ridge.webp",
+    fallbackImg: "./dowa-temple.webp"
   },
   "dowa-temple": {
-    img: "./images/dowa-temple.webp",
-    fallbackImg: "./images/kumbalwela-default.webp"
+    img: "./dowa-temple.webp",
+    fallbackImg: "./kumbalwela-ridge.webp"
   }
 };
 
