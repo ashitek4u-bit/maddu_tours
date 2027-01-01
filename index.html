@@ -165,7 +165,7 @@
       align-items: flex-end;
       background:
         linear-gradient(180deg, rgba(16, 32, 22, 0.22) 0%, rgba(16, 32, 22, 0.84) 100%),
-        url("https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=1500&q=85") center/cover no-repeat;
+        url("./nine-arches.webp") center/cover no-repeat;
       color: #fff;
       box-shadow: var(--shadow-lg);
     }
@@ -387,7 +387,6 @@
 
     .form-actions { margin-top: 18px; display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
 
-    /* Reviews Section */
     .reviews-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
@@ -666,19 +665,21 @@
     <a href="https://www.tiktok.com/@maddu.tours" target="_blank" rel="noopener noreferrer">TikTok @maddu.tours</a>
   </footer>
 
-  <script>
+  <script type="module">
+    import { applyPlaceImages } from "./places-images.js";
+
     const WHATSAPP_NUMBER = "94762523221";
     const REVIEWS_API_URL = "";
 
-    const PLACES = [
+    const PLACES = applyPlaceImages([
       {
         id: "nine-arches",
         title: "Nine Arches Bridge",
         category: "ella",
         area: "Ella",
         desc: "Iconic stone railway bridge surrounded by green tea estates.",
-        img: "https://images.unsplash.com/photo-1586611292717-f828b167408c?auto=format&fit=crop&w=1000&q=80",
-        fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
+        img: "./nine-arches.webp",
+        fallbackImg: "./little-adams-peak.webp"
       },
       {
         id: "little-adams-peak",
@@ -686,8 +687,8 @@
         category: "ella",
         area: "Ella",
         desc: "Easy scenic sunrise hike overlooking Ella Gap and tea hills.",
-        img: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80",
-        fallbackImg: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80"
+        img: "./little-adams-peak.webp",
+        fallbackImg: "./nine-arches.webp"
       },
       {
         id: "ravana-falls",
@@ -695,8 +696,8 @@
         category: "ella",
         area: "Ella",
         desc: "Famous cascading waterfall right along the Ella–Wellawaya road.",
-        img: "https://images.unsplash.com/photo-1519904981063-b0cf448d479e?auto=format&fit=crop&w=1000&q=80",
-        fallbackImg: "https://images.unsplash.com/photo-1432405972618-c60b0225b8f9?auto=format&fit=crop&w=1000&q=80"
+        img: "./ravana-falls.webp",
+        fallbackImg: "./nine-arches.webp"
       },
       {
         id: "ella-rock",
@@ -704,8 +705,8 @@
         category: "ella",
         area: "Ella",
         desc: "Rewarding mountain hike with panoramic cloud-forest views.",
-        img: "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1000&q=80",
-        fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
+        img: "./ella-rock.webp",
+        fallbackImg: "./little-adams-peak.webp"
       },
       {
         id: "kumbalwela-ridge",
@@ -713,8 +714,8 @@
         category: "kumbalwela",
         area: "Kumbalwela",
         desc: "Peaceful village lanes, misty valleys, and fresh hill-country air.",
-        img: "https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&fit=crop&w=1000&q=80",
-        fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
+        img: "./kumbalwela-ridge.webp",
+        fallbackImg: "./dowa-temple.webp"
       },
       {
         id: "dowa-temple",
@@ -722,10 +723,10 @@
         category: "kumbalwela",
         area: "Kumbalwela",
         desc: "Historic rock cave temple with a towering ancient Buddha carving.",
-        img: "https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=1000&q=80",
-        fallbackImg: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=1000&q=80"
+        img: "./dowa-temple.webp",
+        fallbackImg: "./kumbalwela-ridge.webp"
       }
-    ];
+    ]);
 
     const selectedIds = new Set();
     let currentFilter = "all";
